@@ -19,3 +19,28 @@ def show_menu(options):
         print(option)
     choice = input("Enter your choice: ")
     return choice
+
+# This is a function that adds an expense to my expense list.
+def add_expense(expenses):
+    item = input("Enter item name: ")
+    category = input("Enter category: ")
+
+    try:
+        amount = float(input("Enter amount: "))
+    except ValueError:
+        print("Please enter a valid number.")
+        return expenses
+
+    if amount < 0:
+        print("Amount cannot be negative.")
+    else:
+        expense = {
+            "item": item,
+            "category": category,
+            "amount": amount
+        }
+
+        expenses.append(expense)
+        print("Expense added successfully.")
+
+    return expenses

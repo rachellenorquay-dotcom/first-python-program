@@ -45,7 +45,7 @@ def add_expense(expenses):
 
     return expenses
 
-# This function displays all current expenses.
+# This function displays all expenses.
 # def view_expenses(expenses):
     if len(expenses) == 0:
         print("\nNo expenses found.")
@@ -68,3 +68,42 @@ def calculate_stats(expenses):
 
     average = total / len(expenses)
     return total, average
+
+# This function extracts all unique categories using a set.
+def get_unique_categories(expenses):
+    categories = set()
+    for exp in expenses:
+        categories.add(exp["category"])
+    return categories
+
+
+# Main function to run the application and handle the user choices.
+def main():
+    while True:
+        choice = show_menu(menu)
+
+        if choice == "1":
+            add_expense(expenses)
+        elif choice == "2":
+            view_expenses(expenses)
+        elif choice == "3":
+            total, avg = calculate_stats(expenses)
+            if len(expenses) > 0:
+                print(f"\nTotal spent: ${total:.2f}")
+                print(f"Average expense: ${avg:.2f}")
+        elif choice == "4":
+            unique_cats = get_unique_categories(expenses)
+            if len(unique_cats) == 0:
+                print("\nNo categories recorded yet.")
+            else:
+                print("\nUnique Categories:")
+                for cat in unique_cats:
+                    print(f"- {cat}")
+        elif choice == "5":
+            print("\nExiting program...")
+            break
+        else:
+            print("\nInvalid choice. Please choose 1-5.")
+
+
+main()

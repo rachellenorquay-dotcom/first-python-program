@@ -44,3 +44,27 @@ def add_expense(expenses):
         print("Expense added successfully.")
 
     return expenses
+
+# This function displays all current expenses.
+# def view_expenses(expenses):
+    if len(expenses) == 0:
+        print("\nNo expenses found.")
+        return
+
+    print("\n--- All Expenses ---")
+    for exp in expenses:
+        print(f"Item: {exp['item']} | Category: {exp['category']} | Amount: ${exp['amount']:.2f}")
+
+
+# This function calculates total spent and the average.
+def calculate_stats(expenses):
+    if len(expenses) == 0:
+        print("\nNo expenses to calculate.")
+        return 0.0, 0.0
+
+    total = 0.0
+    for exp in expenses:
+        total += exp["amount"]
+
+    average = total / len(expenses)
+    return total, average

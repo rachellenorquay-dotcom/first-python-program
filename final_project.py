@@ -46,7 +46,7 @@ def add_expense(expenses):
     return expenses
 
 # This function displays all expenses.
-# def view_expenses(expenses):
+ def view_expenses(expenses):
     if len(expenses) == 0:
         print("\nNo expenses found.")
         return

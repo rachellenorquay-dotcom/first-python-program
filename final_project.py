@@ -46,7 +46,7 @@ def add_expense(expenses):
     return expenses
 
 # This function displays all expenses.
- def view_expenses(expenses):
+def view_expenses(expenses):
     if len(expenses) == 0:
         print("\nNo expenses found.")
         return
@@ -77,8 +77,46 @@ def get_unique_categories(expenses):
     return categories
 
 
+# This function saves my expenses to a text file.
+def save_expenses(expenses):
+    with open("expenses.txt", "w") as file:
+        for exp in expenses:
+            file.write(exp["item"] + "|" +
+                       exp["category"] + "|" +
+                       str(exp["amount"]) + "\n")
+
+    return True
+
+
+# This function loads my saved expenses.
+def load_expenses(filename):
+    expenses = []
+
+    try:
+        with open(filename, "r") as file:
+            for line in file:
+                parts = line.strip().split("|")
+
+                expense = {
+                    "item": parts[0],
+                    "category": parts[1],
+                    "amount": float(parts[2])
+                }
+
+                expenses.append(expense)
+
+    except FileNotFoundError:
+        print("No saved expenses found.")
+
+    return expenses
+
+
+
+
 # Main function to run the application and handle the user choices.
 def main():
+    expenses = load_expenses("expenses.txt")
+
     while True:
         choice = show_menu(menu)
 
@@ -100,10 +138,13 @@ def main():
                 for cat in unique_cats:
                     print(f"- {cat}")
         elif choice == "5":
-            print("\nExiting program...")
+            save_expenses(expenses)
+            print("\nExpenses saved successfully.")
+            print("Exiting program...")
             break
         else:
             print("\nInvalid choice. Please choose 1-5.")
 
 
 main()
+
